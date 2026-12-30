@@ -9,7 +9,7 @@
 // The phone number is NEVER written in this file, because the repository is public. It is passed at build time (npm run resume:private).
 #let phone = sys.inputs.at("phone", default: "")
 #let linkedin = "linkedin.com/in/febyputridy"
-#let website = "febyputridy.github.io/PortfolioFeby"
+#let website = "febyputridy.github.io"
 
 // Build inputs: --input role=<social|admin|designer> --input public=true
 #let public = sys.inputs.at("public", default: "false") == "true"

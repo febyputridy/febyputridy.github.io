@@ -38,4 +38,4 @@ Ubah `resume/resume_us.typ`, lalu samakan `resume_ca.typ` dan `resume_au.typ`. T
 
 ## Publikasi
 
-Push ke `main`, lalu di GitHub pilih Settings > Pages > Source = GitHub Actions. Alamatnya https://febyputridy.github.io/PortfolioFeby/.
+Push ke `main`, lalu di GitHub pilih Settings > Pages > Source = GitHub Actions. Alamatnya https://febyputridy.github.io/ (nama repository harus `febyputridy.github.io`).

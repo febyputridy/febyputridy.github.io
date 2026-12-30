@@ -1,6 +1,6 @@
 name: Deploy to GitHub Pages
 
-# Target: https://febyputridy.github.io/PortfolioFeby/ (project site, so base path "/PortfolioFeby/").
+# Target: https://febyputridy.github.io/ once the repository is named febyputridy.github.io. Until then the base path follows the repository name.
 # Once: in the repository, set Settings > Pages > Source = GitHub Actions.
 
 on:
@@ -28,6 +28,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Base path from the repository name
+        run: |
+          name="${GITHUB_REPOSITORY#*/}"
+          case "$name" in *.github.io) base=/ ;; *) base="/$name/" ;; esac
+          echo "PAGES_BASE=$base" >> "$GITHUB_ENV"
       - name: Install Typst
         env:
           TYPST_VERSION: v0.14.2
@@ -45,7 +50,7 @@ jobs:
       - name: Build for Pages
         run: npm run build
         env:
-          VITE_BASE: /PortfolioFeby/
+          VITE_BASE: ${{ env.PAGES_BASE }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
