@@ -10,6 +10,7 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "guardrail": "node scripts/guardrail.mjs",
+    "og": "node scripts/make-og.mjs",
     "resume": "node scripts/build-resume.mjs",
     "resume:private": "node scripts/build-resume.mjs --private",
     "extract": "node scripts/extract-resume.mjs",

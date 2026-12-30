@@ -48,13 +48,38 @@ export function Chips({ items }: { items: string[] }) {
   );
 }
 
+/** Card cover: up to three pictures as a fanned collage, or a type poster for work without pictures. */
+function Cover({ p }: { p: Project }) {
+  const { l } = useI18n();
+  const shots = (p.videos?.map((v) => v.image) ?? (p.images.length ? p.images : (p.events?.map((e) => e.image) ?? []))).slice(0, 3);
+  return (
+    <div aria-hidden="true" className="-mt-5 flex aspect-video items-center justify-center overflow-hidden bg-[linear-gradient(135deg,#b4234a,#5b259f)] text-white">
+      {shots.length ? (
+        shots.map((src, i) => (
+          <img
+            key={src}
+            src={`${import.meta.env.BASE_URL}${src}`}
+            alt=""
+            loading="lazy"
+            className={cn('-mx-1.5 h-[82%] w-[31%] rounded-lg object-cover shadow-xl ring-2 ring-white/80', i === 0 && '-rotate-6', i === 1 && shots.length === 3 && 'z-10 h-[90%]', i === shots.length - 1 && 'rotate-6')}
+          />
+        ))
+      ) : (
+        <p className="px-6 text-center">
+          <span className="block font-display text-6xl font-extrabold">{p.result.value}</span>
+          <span className="mt-1 block text-xs font-semibold tracking-[0.2em] uppercase">{l(p.category)}</span>
+        </p>
+      )}
+    </div>
+  );
+}
+
 export function ProjectCard({ p }: { p: Project }) {
   const { l, path } = useI18n();
-  const cover = p.images[0] ?? p.videos?.[0].image ?? p.events?.[0].image ?? p.links?.[0].image;
   return (
     <Link to={path(`/work/${p.slug}`)} className="reveal block h-full rounded-2xl focus-visible:ring-[3px] focus-visible:ring-ring/60 focus-visible:outline-none">
       <Card className="h-full overflow-hidden">
-        {cover && <img src={`${import.meta.env.BASE_URL}${cover}`} alt="" loading="lazy" className="-mt-5 aspect-video w-full object-cover object-top" />}
+        <Cover p={p} />
         <CardContent className="flex h-full flex-col items-start gap-3">
           <p className={eyebrow}>{l(p.category)}</p>
           <h3 className="text-lg font-semibold">{l(p.title)}</h3>

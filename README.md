@@ -10,6 +10,7 @@ Social Media Specialist · Admin · Designer. React, Vite, Tailwind. Bahasa: EN 
 | `npm run dev` | http://localhost:5181 |
 | `npm run resume` | CV PDF tanpa nomor HP ke `public/resume/` (dipakai website) |
 | `npm run resume:private` | CV PDF dengan nomor HP ke `SourceBio/cv/` (untuk melamar) |
+| `npm run og` | Buat ulang gambar pratinjau link `public/og.png` |
 | `npm test` | Test konten, CV dan semua halaman |
 | `npm run build` | Hasil di `dist/` |
 | `npm run test:e2e` | Test tampilan di browser (jalankan setelah build) |
