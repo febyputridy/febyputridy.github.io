@@ -24,6 +24,7 @@ const brandFor: Record<string, SimpleIcon> = {
 };
 
 const lineFor: Record<string, LucideIcon> = {
+  'Public Relations': Users, 'Marketing Communication': Megaphone, 'Media Relations': Presentation, 'Press Release': ScrollText, 'Government Relations': Briefcase, 'Creative Writing': PenLine,
   Canva: Palette, 'Video Editing': Scissors, Directing: Clapperboard, 'Content Creation': Sparkles, 'Market Research': Search, 'Content Planning': CalendarDays,
   'Event Planning': CalendarHeart, Copywriting: PenLine, 'Content Writing': FileText, 'Script Writing': ScrollText, 'Voice Acting': Mic, 'Audio Ads': AudioLines,
   'Public Speaking': Presentation, 'Microsoft Office': FileText, 'Customer Service': Headset, 'Complaint Handling': Headset, Leadership: Crown,

@@ -10,14 +10,16 @@ export interface Project {
   period: string;
   platforms: string[];
   result: { value: string; label: L10n };
-  problem: L10n;
-  actions: L10n<string[]>;
-  outcome: L10n;
+  /** Either a case study (problem, actions, outcome) or a short intro. */
+  intro?: L10n;
+  problem?: L10n;
+  actions?: L10n<string[]>;
+  outcome?: L10n;
   images: string[];
   featured: boolean;
   videos?: Video[];
   events?: { title: string; image: string; results: L10n<string[]> }[];
-  links?: { title: string; url?: string; image?: string }[];
+  links?: { title: string; url?: string; image?: string; group?: L10n }[];
   story?: { title: L10n; parts: { label: L10n; text: L10n }[] };
 }
 
@@ -31,6 +33,8 @@ export interface Video {
 }
 
 const social = { en: 'Social media', id: 'Media sosial' };
+const pressReleases = { en: 'Press releases', id: 'Press release' };
+const blogArticles = { en: 'Blog articles', id: 'Artikel blog' };
 
 const full = ['Planning', 'Directing', 'On camera', 'Copywriting', 'Editing'];
 const ig = (id: string) => `https://www.instagram.com/reel/${id}/`;
@@ -170,19 +174,20 @@ export const projects: Project[] = [
     period: '2021 – 2025',
     platforms: ['Kompasiana', 'Blog'],
     result: { value: '7', label: { en: 'selected pieces', id: 'tulisan pilihan' } },
-    problem: { en: 'Share events and product knowledge in writing.', id: 'Menyampaikan event dan pengetahuan produk lewat tulisan.' },
-    actions: { en: ['Wrote event press releases.', 'Wrote F&B blog articles.'], id: ['Menulis press release event.', 'Menulis artikel blog F&B.'] },
-    outcome: { en: 'Published releases and articles, listed below.', id: 'Press release dan artikel yang sudah terbit, daftarnya di bawah.' },
+    intro: {
+      en: 'I write press releases for events and blog articles about food, drinks and the F&B business.',
+      id: 'Saya menulis press release untuk event serta artikel blog tentang makanan, minuman dan bisnis F&B.',
+    },
     images: [],
     featured: false,
     links: [
-      { title: 'Dedikasi untuk Guru, Pilih Jurusan Mengadakan Webinar Khusus Tenaga Pendidik', url: 'https://www.kompasiana.com/febyputri7901/619cabdfc26b770fc44db732/dedikasi-untuk-guru-pilih-jurusan-mengadakan-webinar-khusus-tenaga-pendidik' },
-      { title: 'Bantu Siswa Mengenal Diri dan Jurusan Kuliah, Pilih Jurusan Mengadakan Webinar Zona Kendi', url: 'https://www.kompasiana.com/febyputri7901/61a4d15b8ab1f106d9115f53/bantu-siswa-mengenal-diri-dan-jurusan-kuliah-pilih-jurusan-mengadakan-webinar-zona-kendi' },
-      { title: 'Grab and Go: Konsep Bisnis Coffee yang Laris di Kota-kota' },
-      { title: 'Importir FMCG TTS Mitra Abadi Turut Meramaikan Kembali Food Hospitality Indonesia 2024' },
-      { title: 'TTS Mitra Abadi Berpartisipasi dalam SIAL Interfood 2023' },
-      { title: '5 Alasan Kenapa Kamu Harus Mulai Bisnis F&B' },
-      { title: 'Mu Kratha, Barbecue dan Hot Pot Ala Thailand' },
+      { group: pressReleases, title: 'Dedikasi untuk Guru, Pilih Jurusan Mengadakan Webinar Khusus Tenaga Pendidik', url: 'https://www.kompasiana.com/febyputri7901/619cabdfc26b770fc44db732/dedikasi-untuk-guru-pilih-jurusan-mengadakan-webinar-khusus-tenaga-pendidik' },
+      { group: pressReleases, title: 'Bantu Siswa Mengenal Diri dan Jurusan Kuliah, Pilih Jurusan Mengadakan Webinar Zona Kendi', url: 'https://www.kompasiana.com/febyputri7901/61a4d15b8ab1f106d9115f53/bantu-siswa-mengenal-diri-dan-jurusan-kuliah-pilih-jurusan-mengadakan-webinar-zona-kendi' },
+      { group: blogArticles, title: 'Grab and Go: Konsep Bisnis Coffee yang Laris di Kota-kota' },
+      { group: blogArticles, title: 'Importir FMCG TTS Mitra Abadi Turut Meramaikan Kembali Food Hospitality Indonesia 2024' },
+      { group: blogArticles, title: 'TTS Mitra Abadi Berpartisipasi dalam SIAL Interfood 2023' },
+      { group: blogArticles, title: '5 Alasan Kenapa Kamu Harus Mulai Bisnis F&B' },
+      { group: blogArticles, title: 'Mu Kratha, Barbecue dan Hot Pot Ala Thailand' },
     ],
   },
   {

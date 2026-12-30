@@ -1,5 +1,7 @@
 /** Terjemahan ringkasan CV untuk halaman versi Indonesia. */
 export const summariesId = {
+  pr:
+    'Lulusan Manajemen Komunikasi (cumlaude) dengan pengalaman public relations dan marketing communication. Menjalankan public, media dan government relations untuk campaign #KenaliDiri, menulis press release dan menggelar webinar yang dihadiri 199 dan 160 peserta. Menaikkan followers Instagram 89% dan Twitter 52%. Terbuka untuk kerja remote.',
   social:
     'Social Media Specialist dengan pengalaman media sosial, konten dan event di bidang F&B, ritel dan teknologi pendidikan. Menaikkan followers Instagram 89% dan Twitter 52%, serta kunjungan profil Instagram 85% lewat Instagram Ads. Menyusun kalender konten, menulis copy, mendesain di Canva dan memproduksi video Reels serta TikTok dari perencanaan sampai evaluasi. Terbuka untuk posisi Social Media Manager dan kerja remote.',
   admin:

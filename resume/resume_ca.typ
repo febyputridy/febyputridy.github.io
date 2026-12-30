@@ -11,7 +11,7 @@
 #let linkedin = "linkedin.com/in/febyputridy"
 #let website = "febyputridy.github.io"
 
-// Build inputs: --input role=<social|admin|designer> --input public=true
+// Build inputs: --input role=<social|pr|admin|designer> --input public=true
 #let public = sys.inputs.at("public", default: "false") == "true"
 
 #show: resume.with(
@@ -29,10 +29,11 @@
 #set text(hyphenate: false)
 
 // ---------- Per-application settings ----------
-// Pick one per application: "social" (recommended), "admin" or "designer"
+// Pick one per application: "social" (recommended), "pr", "admin" or "designer"
 #let role = sys.inputs.at("role", default: "social")
 
 #let summaries = (
+  pr: "Communication Management graduate (cum laude) with public relations and marketing communication experience. Ran public, media and government relations for the \#KenaliDiri campaign, wrote press releases and organised webinars that reached 199 and 160 attendees. Grew Instagram followers by 89% and Twitter followers by 52%. Open to remote work.",
   social: "Social Media Specialist with experience in social media, content and events across F&B, retail and education technology. Grew Instagram followers by 89% and Twitter followers by 52%, and raised Instagram profile visits by 85% with Instagram Ads. Plans content calendars, writes copy, designs in Canva and produces Reels and TikTok videos from planning to evaluation. Open to Social Media Manager and remote roles.",
   admin: "Administrative and customer relations professional with supervisory experience in retail, plus digital marketing and public relations work. Scheduled content calendars, prepared event budgets and management reports, coordinated with suppliers and internal teams, and answered customer inquiries. Service friendliness score of 3.22 out of 4. Works with Microsoft Office and Google Workspace. Open to remote work.",
   designer: "Content Designer and Video Editor who creates promotional visuals in Canva and short videos for Instagram Reels and TikTok, covering planning, copywriting, directing and editing. Produced e-money card designs, event leaflets and organic Instagram content. One TikTok video reached 39,000 plays. Open to remote work.",
@@ -93,16 +94,18 @@ Based in Indonesia. Open to relocation to Canada (employer sponsorship required)
   institution: "Institut STIAMI",
   location: "Indonesia",
   dates: dates-helper(start-date: "Jul 2018", end-date: "Aug 2022"),
-  degree: "Bachelor of Communication Science (Public Relations), GPA 3.87 / 4.00 (cum laude)"
+  degree: "Bachelor of Communication Science, Communication Management, GPA 3.87 / 4.00 (cum laude)"
 )
 
 == Skills
 
 - *Social Media and Marketing:* Social Media Management, Content Planning, Instagram Ads, Market Research, Keyword Research, Google Trends, Campaign Planning, Event Planning, SEO
-- *Writing and Voice:* Copywriting, Content Writing, Script Writing, Voice Acting, Public Speaking, WordPress
+- *Public Relations and Communication:* Public Relations, Marketing Communication, Media Relations, Press Release, Government Relations
+- *Writing and Voice:* Copywriting, Creative Writing, Content Writing, Script Writing, Voice Acting, Public Speaking, WordPress
 - *Design and Video:* Canva, Content Creation, Video Editing, Directing, Instagram Reels, TikTok
 - *Administration and Service:* Microsoft Office, Google Workspace, Customer Service, Complaint Handling, Budgeting, Reporting, Team Supervision
 - *Languages:* Indonesian (native)
+- *Current interests:* child development and media, social media promotion
 
 == Organisation
 

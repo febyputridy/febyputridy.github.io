@@ -29,20 +29,27 @@ export default function WorkDetail() {
           </p>
           <Chips items={p.platforms} />
         </div>
-        <section>
-          <h2 className={h2}>{t('work.problem')}</h2>
-          <p className="mt-4 text-muted-foreground">{l(p.problem)}</p>
-        </section>
-        <section>
-          <h2 className={h2}>{t('work.actions')}</h2>
-          <ul className={cn(bullets, 'mt-4')}>
-            {l(p.actions).map((a) => <li key={a}>{a}</li>)}
-          </ul>
-        </section>
-        <section>
-          <h2 className={h2}>{t('work.outcome')}</h2>
-          <p className="mt-4 text-muted-foreground">{l(p.outcome)}</p>
-        </section>
+        {p.intro && <p className="text-lg text-muted-foreground">{l(p.intro)}</p>}
+        {p.problem && (
+          <section>
+            <h2 className={h2}>{t('work.problem')}</h2>
+            <p className="mt-4 text-muted-foreground">{l(p.problem)}</p>
+          </section>
+        )}
+        {p.actions && (
+          <section>
+            <h2 className={h2}>{t('work.actions')}</h2>
+            <ul className={cn(bullets, 'mt-4')}>
+              {l(p.actions).map((a) => <li key={a}>{a}</li>)}
+            </ul>
+          </section>
+        )}
+        {p.outcome && (
+          <section>
+            <h2 className={h2}>{t('work.outcome')}</h2>
+            <p className="mt-4 text-muted-foreground">{l(p.outcome)}</p>
+          </section>
+        )}
         {p.story && (
           <section>
             <h2 className={h2}>{l(p.story.title)}</h2>
@@ -101,25 +108,26 @@ export default function WorkDetail() {
             </ul>
           </section>
         )}
-        {p.links && (
-          <section>
-            <h2 className={h2}>{t('work.writing')}</h2>
-            <ul className="mt-4 space-y-3">
-              {p.links.map((x) => (
-                <li key={x.title} className="flex items-center gap-4 rounded-xl border bg-card p-4">
-                  {x.image && <img src={asset(x.image)} alt="" loading="lazy" className="size-20 shrink-0 rounded-md object-cover" />}
-                  {x.url ? (
-                    <a className="font-medium hover:text-primary" href={x.url} target="_blank" rel="noopener noreferrer">
-                      {x.title} <ExternalLink className="inline size-4" aria-hidden="true" />
-                    </a>
-                  ) : (
-                    <span className="font-medium">{x.title}</span>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
+        {p.links &&
+          [...new Set(p.links.map((x) => x.group))].map((group) => (
+            <section key={group?.en ?? 'links'}>
+              <h2 className={h2}>{group ? l(group) : t('work.writing')}</h2>
+              <ul className="mt-4 space-y-3">
+                {p.links!.filter((x) => x.group === group).map((x) => (
+                  <li key={x.title} className="flex items-center gap-4 rounded-xl border bg-card p-4">
+                    {x.image && <img src={asset(x.image)} alt="" loading="lazy" className="size-20 shrink-0 rounded-md object-cover" />}
+                    {x.url ? (
+                      <a className="font-medium hover:text-primary" href={x.url} target="_blank" rel="noopener noreferrer">
+                        {x.title} <ExternalLink className="inline size-4" aria-hidden="true" />
+                      </a>
+                    ) : (
+                      <span className="font-medium">{x.title}</span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
         {p.images.length > 0 && (
         <section>
           <h2 className={h2}>{t('work.gallery')}</h2>

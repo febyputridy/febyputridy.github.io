@@ -21,7 +21,7 @@ CV butuh Typst: `winget install Typst.Typst`.
 
 | Folder | Isi |
 |---|---|
-| `resume/` | Sumber CV (US, Canada, Australia; varian social, admin, designer) |
+| `resume/` | Sumber CV (US, Canada, Australia; varian social, pr, admin, designer) |
 | `src/content/` | Data diri, pengalaman, karya |
 | `src/pages/`, `src/components/` | Tampilan |
 | `public/projects/<slug>/screenshots/` | Gambar karya |

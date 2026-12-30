@@ -1,4 +1,4 @@
-// Compiles the resume variants to PDF with the Typst CLI (winget install Typst.Typst): three regions times three roles.
+// Compiles the resume variants to PDF with the Typst CLI (winget install Typst.Typst): three regions times four roles.
 //   npm run resume          -> public/resume/*.pdf, WITHOUT the phone number (published on the website)
 //   npm run resume:private  -> SourceBio/cv/*.pdf, WITH the phone number, for job applications (never committed).
 //                              The number is read from SourceBio/phone.txt or the PHONE environment variable.
@@ -8,7 +8,7 @@ import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 const isPrivate = process.argv.includes('--private');
 const OUT_DIR = isPrivate ? 'SourceBio/cv' : 'public/resume';
 const REGIONS = ['us', 'ca', 'au'];
-const ROLES = ['social', 'admin', 'designer'];
+const ROLES = ['social', 'pr', 'admin', 'designer'];
 
 const phone = isPrivate ? (process.env.PHONE ?? (existsSync('SourceBio/phone.txt') ? readFileSync('SourceBio/phone.txt', 'utf8') : '')).trim() : '';
 if (isPrivate && !phone) {

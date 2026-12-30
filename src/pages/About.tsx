@@ -1,5 +1,5 @@
 import { Education, Roles } from '@/components/Background';
-import { PageHeader, TalkBox } from '@/components/Parts';
+import { Chips, PageHeader, TalkBox } from '@/components/Parts';
 import { Seo } from '@/components/Seo';
 import { useI18n } from '@/i18n';
 import { profile } from '@/content/profile';
@@ -17,6 +17,10 @@ export default function About() {
         <div className="space-y-4 text-lg text-muted-foreground">
           {l(profile.about).map((p) => <p key={p}>{p}</p>)}
         </div>
+        <section>
+          <h2 className={cn(h2, 'mb-4')}>{t('about.interests')}</h2>
+          <Chips items={l(profile.interests)} />
+        </section>
         <Education />
         <section>
           <h2 className={cn(h2, 'mb-6')}>{t('about.organizations')}</h2>

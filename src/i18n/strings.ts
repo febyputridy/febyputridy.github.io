@@ -49,6 +49,7 @@ const rows: Record<string, [string, string]> = {
   'work.comments': ['comments', 'komentar'],
   'work.saved': ['saves', 'disimpan'],
   'about.education': ['Education', 'Pendidikan'],
+  'about.interests': ['Current interests', 'Minat saat ini'],
   'about.organizations': ['Organisation', 'Organisasi'],
   'contact.website': ['Portfolio site', 'Situs portfolio'],
   'resume.lead': ['ATS-friendly resume in PDF. Choose the country format and the role.', 'CV ramah ATS dalam PDF. Pilih format negara dan posisinya.'],

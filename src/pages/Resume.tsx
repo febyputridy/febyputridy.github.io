@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Download } from 'lucide-react';
+import { PageHeader } from '@/components/Parts';
 import { Seo } from '@/components/Seo';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -16,11 +17,8 @@ export default function Resume() {
   return (
     <>
       <Seo title={t('nav.resume')} description={t('resume.lead')} />
-      <div className={cn(narrow, 'py-12')}>
-        <header className="stagger">
-          <h1 className="text-4xl font-extrabold sm:text-5xl">{t('nav.resume')}</h1>
-          <p className="mt-3 mb-8 text-lg text-muted-foreground">{t('resume.lead')}</p>
-        </header>
+      <PageHeader title={t('nav.resume')} lead={t('resume.lead')} />
+      <div className={cn(narrow, 'py-10')}>
         <p className={cn(eyebrow, 'mb-2')}>{t('resume.region')}</p>
         <div className="mb-6 flex flex-wrap gap-2">
           {resumeRegions.map((r) => (
@@ -31,7 +29,7 @@ export default function Resume() {
         </div>
         <p className={cn(eyebrow, 'mb-2')}>{t('resume.role')}</p>
         <Tabs defaultValue="social">
-          <TabsList aria-label={t('resume.role')}>
+          <TabsList aria-label={t('resume.role')} className="h-auto flex-wrap">
             {resumeVariants.map((v) => (
               <TabsTrigger key={v.key} value={v.key}>{l(v.label)}</TabsTrigger>
             ))}

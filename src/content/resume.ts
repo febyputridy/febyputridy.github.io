@@ -3,7 +3,7 @@ import regions from './resume.regions.generated.json';
 import { summariesId } from './resume.id';
 import type { L10n } from './types';
 
-export type ResumeKey = 'social' | 'admin' | 'designer';
+export type ResumeKey = 'social' | 'pr' | 'admin' | 'designer';
 export type ResumeRegion = 'us' | 'ca' | 'au';
 
 /** The country formats offered on the Resume page. */
@@ -15,6 +15,7 @@ export const resumeRegions: { key: ResumeRegion; label: L10n; note: L10n }[] = [
 
 export const resumeVariants: { key: ResumeKey; label: L10n }[] = [
   { key: 'social', label: { en: 'Social Media', id: 'Social Media' } },
+  { key: 'pr', label: { en: 'PR / Marcom', id: 'PR / Marcom' } },
   { key: 'admin', label: { en: 'Admin', id: 'Admin' } },
   { key: 'designer', label: { en: 'Designer', id: 'Desainer' } },
 ];

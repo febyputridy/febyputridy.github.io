@@ -1,4 +1,4 @@
-import { ArrowRight, Award, Bookmark, Clapperboard, Heart, Headset, Images, Megaphone, MessageCircle, Palette, PenLine, Play, Send, Sparkle, Sparkles, Target, Wand, type LucideIcon } from 'lucide-react';
+import { ArrowRight, Award, Bookmark, Clapperboard, Handshake, Heart, Headset, Images, Megaphone, MessageCircle, Palette, PenLine, Play, Send, Sparkle, Sparkles, Target, Wand, type LucideIcon } from 'lucide-react';
 import { Brand, brands, SkillIcon, statIcons } from '@/components/icons';
 import { Link } from '@/components/TransitionLink';
 import { RotatingWord } from '@/components/RotatingWord';
@@ -15,7 +15,7 @@ const videos = projects.find((p) => p.slug === 'video-content')!.videos!;
 const designs = projects.find((p) => p.slug === 'graphic-design')!.images;
 const cases = projects.filter((p) => !['video-content', 'graphic-design'].includes(p.slug));
 const asset = (src: string) => `${import.meta.env.BASE_URL}${src}`;
-const icons = [Megaphone, Palette, PenLine, Headset];
+const icons = [Megaphone, PenLine, Handshake, Palette, Headset];
 const strip = ['Social Media', 'Reels & TikTok', 'Canva Design', 'Copywriting', 'Instagram Ads', 'Community', 'Events', 'Admin'];
 const sticker = 'float absolute rounded-2xl border bg-card px-4 py-2 shadow-xl';
 
@@ -152,7 +152,7 @@ export default function Home() {
       <section className="py-12 sm:py-20">
         <div className={container}>
           {head(Wand, t('home.services'))}
-          <div className="reveal-items grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="reveal-items grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {profile.skills.map((g, i) => {
               const Icon = icons[i];
               return (
