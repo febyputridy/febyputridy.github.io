@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { ArrowUp, Mail, Menu, Moon, Sun } from 'lucide-react';
 import { Link, NavLink } from '@/components/TransitionLink';
+import { LinkedinIcon } from '@/components/BrandIcons';
+import { Brand, brands, pageIcons } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { useI18n } from '@/i18n';
@@ -45,7 +47,7 @@ export function Layout() {
     return () => window.removeEventListener('scroll', on);
   }, []);
 
-  const links = ['work', 'experience', 'about', 'resume', 'contact'].map((k) => [`/${k}`, t(`nav.${k}`)] as const);
+  const links = ['work', 'experience', 'about', 'resume', 'contact'].map((k) => [`/${k}`, t(`nav.${k}`), pageIcons[k]] as const);
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -59,8 +61,9 @@ export function Layout() {
             {profile.shortName}
           </Link>
           <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
-            {links.map(([to, label]) => (
-              <NavLink key={to} to={path(to)} className={({ isActive }) => cn('rounded-full px-3 py-1.5 text-sm transition-colors hover:text-foreground', isActive ? 'bg-foreground font-medium !text-background' : 'text-muted-foreground')}>
+            {links.map(([to, label, Icon]) => (
+              <NavLink key={to} to={path(to)} className={({ isActive }) => cn('inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm transition-colors hover:text-foreground', isActive ? 'bg-foreground font-medium !text-background' : 'text-muted-foreground')}>
+                <Icon className="size-3.5" aria-hidden="true" />
                 {label}
               </NavLink>
             ))}
@@ -84,9 +87,10 @@ export function Layout() {
                   <SheetDescription className="sr-only">{profile.name}</SheetDescription>
                 </SheetHeader>
                 <nav className="flex flex-col gap-1 px-4" aria-label="Mobile">
-                  {links.map(([to, label]) => (
+                  {links.map(([to, label, Icon]) => (
                     <SheetClose asChild key={to}>
-                      <NavLink to={path(to)} className="rounded-md px-3 py-2.5 text-muted-foreground hover:bg-accent aria-[current=page]:bg-accent aria-[current=page]:text-foreground">
+                      <NavLink to={path(to)} className="flex items-center gap-3 rounded-md px-3 py-2.5 text-muted-foreground hover:bg-accent aria-[current=page]:bg-accent aria-[current=page]:text-foreground">
+                        <Icon className="size-4" aria-hidden="true" />
                         {label}
                       </NavLink>
                     </SheetClose>
@@ -111,7 +115,14 @@ export function Layout() {
           </div>
           <nav aria-label={t('footer.links')} className="flex flex-wrap items-center gap-5 text-sm">
             <a className="link-underline" href={profile.website} target="_blank" rel="noopener noreferrer">{t('contact.website')}</a>
-            <a className="link-underline" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a className="link-underline inline-flex items-center gap-1.5" href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+              <LinkedinIcon className="size-4" aria-hidden="true" />
+              LinkedIn
+            </a>
+            <a className="link-underline inline-flex items-center gap-1.5" href={profile.instagram} target="_blank" rel="noopener noreferrer">
+              <Brand icon={brands.instagram} />
+              Instagram
+            </a>
             <a className="link-underline inline-flex items-center gap-1.5" href={`mailto:${profile.email}`}>
               <Mail className="size-4" aria-hidden="true" />
               Email

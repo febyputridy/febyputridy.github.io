@@ -150,7 +150,7 @@ export const projects: Project[] = [
     summary: { en: 'Social media, blog, video and Canva designs for an F&B import company.', id: 'Media sosial, blog, video dan desain Canva untuk perusahaan impor F&B.' },
     role: { en: 'Digital Marketing', id: 'Digital Marketing' },
     period: '2023 – 2025',
-    platforms: ['Canva', 'YouTube', 'Reels'],
+    platforms: ['Canva', 'Reels', 'Blog'],
     result: { value: '5', label: { en: 'content formats managed', id: 'format konten dikelola' } },
     problem: { en: 'Keep the company present and consistent online.', id: 'Menjaga kehadiran online perusahaan tetap aktif dan konsisten.' },
     actions: {

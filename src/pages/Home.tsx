@@ -1,4 +1,5 @@
-import { ArrowRight, ArrowUpRight, Bookmark, Heart, Headset, Megaphone, MessageCircle, Palette, PenLine, Play, Send, Sparkle } from 'lucide-react';
+import { ArrowRight, Award, Bookmark, Clapperboard, Heart, Headset, Images, Megaphone, MessageCircle, Palette, PenLine, Play, Send, Sparkle, Sparkles, Target, Wand, type LucideIcon } from 'lucide-react';
+import { Brand, brands, SkillIcon, statIcons } from '@/components/icons';
 import { Link } from '@/components/TransitionLink';
 import { RotatingWord } from '@/components/RotatingWord';
 import { Seo } from '@/components/Seo';
@@ -23,9 +24,14 @@ export default function Home() {
   const roles = l(profile.alsoRoles);
   const compact = new Intl.NumberFormat(lang === 'id' ? 'id-ID' : 'en-US', { notation: 'compact' });
 
-  const head = (title: string, to?: string, label?: string) => (
+  const head = (Icon: LucideIcon, title: string, to?: string, label?: string) => (
     <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
-      <h2 className={h2}>{title}</h2>
+      <div className="flex items-center gap-4">
+        <span aria-hidden="true" className="brand-gradient grid size-12 shrink-0 -rotate-6 place-items-center rounded-2xl text-white shadow-lg">
+          <Icon className="size-6" />
+        </span>
+        <h2 className={h2}>{title}</h2>
+      </div>
       {to && (
         <Button asChild variant="outline" className="rounded-full">
           <Link to={path(to)}>
@@ -82,6 +88,18 @@ export default function Home() {
 
           {/* the portrait framed as a social post */}
           <div className="relative mx-auto w-full max-w-80">
+            {(
+              [
+                [brands.instagram, '-top-7 right-6', '0s'],
+                [brands.tiktok, 'top-1/2 -left-5 sm:-left-10', '1s'],
+              ] as const
+            ).map(([icon, pos, delay]) => (
+              <span key={icon.title} aria-hidden="true" className={cn('float absolute z-10 grid size-14 place-items-center rounded-2xl border bg-card shadow-xl', pos)} style={{ animationDelay: delay }}>
+                <Brand icon={icon} className="size-7" />
+              </span>
+            ))}
+            <Sparkles aria-hidden="true" className="float absolute -top-10 -left-6 size-10 text-accent-2" />
+            <Heart aria-hidden="true" className="float absolute top-6 -right-6 size-8 rotate-12 fill-primary text-primary" style={{ animationDelay: '2s' }} />
             <div aria-hidden="true" className="brand-gradient absolute inset-0 rotate-6 rounded-[2.5rem]" />
             <figure className="relative -rotate-2 rounded-[2rem] border bg-card p-3 shadow-2xl">
               <figcaption className="flex items-center gap-2 px-1 pb-3 text-sm">
@@ -122,8 +140,9 @@ export default function Home() {
         <div className="marquee flex w-max">
           {[...strip, ...strip].map((s, i) => (
             <span key={i} className="flex items-center gap-6 pr-6 font-display text-xl font-bold whitespace-nowrap uppercase">
+              <SkillIcon name={s} className="size-6" mono />
               {s}
-              <Sparkle className="size-4 fill-current" />
+              <Sparkle className="size-4 fill-current opacity-60" />
             </span>
           ))}
         </div>
@@ -132,7 +151,7 @@ export default function Home() {
 
       <section className="py-12 sm:py-20">
         <div className={container}>
-          {head(t('home.services'))}
+          {head(Wand, t('home.services'))}
           <div className="reveal-items grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {profile.skills.map((g, i) => {
               const Icon = icons[i];
@@ -152,7 +171,7 @@ export default function Home() {
 
       <section className="py-12 sm:py-16">
         <div className={container}>
-          {head(t('home.reels'), '/work/video-content', t('home.reelsAll'))}
+          {head(Clapperboard, t('home.reels'), '/work/video-content', t('home.reelsAll'))}
           <ul tabIndex={0} aria-label={t('home.reels')} className="flex snap-x gap-4 overflow-x-auto pb-4">
             {videos.map((v) => (
               <li key={v.url} className="w-52 shrink-0 snap-start sm:w-60">
@@ -175,7 +194,7 @@ export default function Home() {
 
       <section className="py-12 sm:py-16">
         <div className={container}>
-          {head(t('home.designs'), '/work/graphic-design', t('home.designsAll'))}
+          {head(Images, t('home.designs'), '/work/graphic-design', t('home.designsAll'))}
           <div className="columns-2 gap-3 md:columns-3 lg:columns-4">
             {designs.map((src, i) => (
               <Link key={src} to={path('/work/graphic-design')} className="mb-3 block overflow-hidden rounded-2xl border">
@@ -188,7 +207,7 @@ export default function Home() {
 
       <section className="py-12 sm:py-16">
         <div className={container}>
-          {head(t('home.cases'), '/work', t('cta.allWork'))}
+          {head(Target, t('home.cases'), '/work', t('cta.allWork'))}
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {cases.map((p) => (
               <ProjectCard key={p.slug} p={p} />
@@ -199,17 +218,23 @@ export default function Home() {
 
       <section className="border-y bg-muted py-10">
         <dl className={cn(container, 'grid grid-cols-2 gap-6 lg:grid-cols-4')}>
-          {profile.stats.map((s) => (
-            <div key={s.label.en} className="flex flex-col-reverse text-center">
+          {profile.stats.map((s, i) => {
+            const Icon = statIcons[i];
+            return (
+            <div key={s.label.en} className="flex flex-col-reverse items-center text-center">
               <dt className="text-sm text-muted-foreground">{l(s.label)}</dt>
               <dd className="text-gradient font-display text-5xl font-extrabold">{s.value}</dd>
+              <dd aria-hidden="true" className="mb-2 grid size-11 place-items-center rounded-full border bg-card text-primary">
+                <Icon className="size-5" />
+              </dd>
             </div>
-          ))}
+            );
+          })}
         </dl>
         <ul className={cn(container, 'mt-8 flex flex-wrap justify-center gap-2')}>
           {profile.certifications.map((c) => (
             <li key={c.name} className="flex items-center gap-1.5 rounded-full border bg-card px-4 py-1.5 text-sm">
-              <ArrowUpRight className="size-3.5 text-primary" aria-hidden="true" />
+              <Award className="size-4 text-primary" aria-hidden="true" />
               {c.name} · {c.issuer}
             </li>
           ))}

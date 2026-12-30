@@ -10,15 +10,16 @@ export const profile = {
   email: 'febyputridy@gmail.com',
   linkedin: 'https://www.linkedin.com/in/febyputridy/',
   website: 'https://sites.google.com/view/portfolionyafebyputri/',
+  instagram: 'https://www.instagram.com/febyylnt/',
   available: true,
   availability: {
-    en: 'Open to Admin, Social Media, Design and Copywriting roles, and freelance work',
-    id: 'Terbuka untuk posisi Admin, Social Media, Desain, Copywriting dan freelance',
+    en: 'Open to Social Media Manager, Admin, Design and Copywriting roles, remote or freelance',
+    id: 'Terbuka untuk posisi Social Media Manager, Admin, Desain, Copywriting, kerja remote dan freelance',
   },
   headline: same('Social Media Specialist · Admin · Designer'),
   alsoRoles: {
-    en: ['Social Media Specialist', 'Admin', 'Canva Designer', 'Video Editor', 'Copywriter', 'Freelancer'],
-    id: ['Social Media Specialist', 'Admin', 'Desainer Canva', 'Editor Video', 'Copywriter', 'Freelancer'],
+    en: ['Social Media Specialist', 'Social Media Manager', 'Admin', 'Canva Designer', 'Video Editor', 'Copywriter', 'Freelancer', 'Remote Worker'],
+    id: ['Social Media Specialist', 'Social Media Manager', 'Admin', 'Desainer Canva', 'Editor Video', 'Copywriter', 'Freelancer', 'Remote Worker'],
   } as L10n<string[]>,
   positioning: {
     en: 'I manage social media, write copy, design in Canva, edit short videos and run events, from planning to evaluation.',

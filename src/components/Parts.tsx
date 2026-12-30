@@ -1,5 +1,8 @@
 import type { ReactNode } from 'react';
-import { ArrowRight, Mail } from 'lucide-react';
+import { useLocation } from 'react-router-dom';
+import { ArrowRight, Mail, Sparkles } from 'lucide-react';
+import { categoryIcons, pageIcons, SkillIcon } from '@/components/icons';
+import { stripLang } from '@/i18n';
 import { Link } from '@/components/TransitionLink';
 import { CopyButton } from '@/components/CopyButton';
 import { Badge } from '@/components/ui/badge';
@@ -26,9 +29,14 @@ export function Section({ title, action, children }: { title: string; action?: R
 }
 
 export function PageHeader({ title, lead }: { title: string; lead?: string }) {
+  const section = stripLang(useLocation().pathname).split('/')[1];
+  const Icon = pageIcons[section] ?? Sparkles;
   return (
     <div className="glows border-b print:hidden">
       <div className={cn(container, 'stagger py-12 sm:py-16')}>
+        <span aria-hidden="true" className="brand-gradient mb-5 grid size-16 -rotate-6 place-items-center rounded-3xl text-white shadow-lg">
+          <Icon className="size-8" />
+        </span>
         <h1 className="text-5xl font-extrabold sm:text-7xl">{title}</h1>
         {lead && <p className="mt-3 max-w-2xl text-lg text-muted-foreground">{lead}</p>}
       </div>
@@ -41,7 +49,10 @@ export function Chips({ items }: { items: string[] }) {
     <ul className="flex flex-wrap gap-2">
       {items.map((i) => (
         <li key={i}>
-          <Badge variant="secondary">{i}</Badge>
+          <Badge variant="secondary" className="gap-1.5 py-1">
+            <SkillIcon name={i} className="size-3.5" />
+            {i}
+          </Badge>
         </li>
       ))}
     </ul>
@@ -76,12 +87,16 @@ function Cover({ p }: { p: Project }) {
 
 export function ProjectCard({ p }: { p: Project }) {
   const { l, path } = useI18n();
+  const CategoryIcon = categoryIcons[p.category.en] ?? Sparkles;
   return (
     <Link to={path(`/work/${p.slug}`)} className="reveal block h-full rounded-2xl focus-visible:ring-[3px] focus-visible:ring-ring/60 focus-visible:outline-none">
       <Card className="h-full overflow-hidden">
         <Cover p={p} />
         <CardContent className="flex h-full flex-col items-start gap-3">
-          <p className={eyebrow}>{l(p.category)}</p>
+          <p className={cn(eyebrow, 'flex items-center gap-2')}>
+            <CategoryIcon className="size-4 text-primary" aria-hidden="true" />
+            {l(p.category)}
+          </p>
           <h3 className="text-lg font-semibold">{l(p.title)}</h3>
           <p className="text-sm text-muted-foreground">{l(p.summary)}</p>
           <p className="mt-auto">
