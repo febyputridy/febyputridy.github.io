@@ -11,7 +11,7 @@ import { cn } from '@/lib/utils';
 
 function ThemeToggle() {
   const { t } = useI18n();
-  const [dark, setDark] = useState(true);
+  const [dark, setDark] = useState(false);
   useEffect(() => setDark(document.documentElement.classList.contains('dark')), []);
   const toggle = () => {
     document.documentElement.classList.toggle('dark', !dark);
@@ -54,13 +54,13 @@ export function Layout() {
       </a>
       <header className={cn('site-header sticky top-0 z-40 w-full border-b transition-colors duration-300', scrolled ? 'border-border bg-background/80 backdrop-blur-md' : 'border-transparent')}>
         <div className={cn(container, 'flex h-16 items-center justify-between gap-4')}>
-          <Link to={path('/')} className="text-lg font-bold">
+          <Link to={path('/')} className="flex items-center gap-2 font-display text-xl font-extrabold">
+            <span aria-hidden="true" className="brand-gradient grid size-8 place-items-center rounded-xl text-base text-white">{profile.shortName[0]}</span>
             {profile.shortName}
-            <span className="text-primary">.</span>
           </Link>
-          <nav className="hidden items-center gap-6 md:flex" aria-label="Primary">
+          <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
             {links.map(([to, label]) => (
-              <NavLink key={to} to={path(to)} className={({ isActive }) => cn('py-1 text-sm transition-colors hover:text-foreground', isActive ? 'font-medium text-foreground' : 'text-muted-foreground')}>
+              <NavLink key={to} to={path(to)} className={({ isActive }) => cn('rounded-full px-3 py-1.5 text-sm transition-colors hover:text-foreground', isActive ? 'bg-foreground font-medium !text-background' : 'text-muted-foreground')}>
                 {label}
               </NavLink>
             ))}

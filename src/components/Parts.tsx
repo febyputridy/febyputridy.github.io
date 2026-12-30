@@ -27,9 +27,9 @@ export function Section({ title, action, children }: { title: string; action?: R
 
 export function PageHeader({ title, lead }: { title: string; lead?: string }) {
   return (
-    <div className="border-b bg-[radial-gradient(50rem_20rem_at_75%_-10%,var(--glow),transparent_70%)] print:hidden">
+    <div className="glows border-b print:hidden">
       <div className={cn(container, 'stagger py-12 sm:py-16')}>
-        <h1 className="text-4xl font-extrabold sm:text-5xl">{title}</h1>
+        <h1 className="text-5xl font-extrabold sm:text-7xl">{title}</h1>
         {lead && <p className="mt-3 max-w-2xl text-lg text-muted-foreground">{lead}</p>}
       </div>
     </div>
@@ -54,7 +54,7 @@ export function ProjectCard({ p }: { p: Project }) {
   return (
     <Link to={path(`/work/${p.slug}`)} className="reveal block h-full rounded-2xl focus-visible:ring-[3px] focus-visible:ring-ring/60 focus-visible:outline-none">
       <Card className="h-full overflow-hidden">
-        {cover && <img src={`${import.meta.env.BASE_URL}${cover}`} alt="" loading="lazy" className="-mt-5 aspect-video w-full bg-muted object-contain" />}
+        {cover && <img src={`${import.meta.env.BASE_URL}${cover}`} alt="" loading="lazy" className="-mt-5 aspect-video w-full object-cover object-top" />}
         <CardContent className="flex h-full flex-col items-start gap-3">
           <p className={eyebrow}>{l(p.category)}</p>
           <h3 className="text-lg font-semibold">{l(p.title)}</h3>
@@ -78,9 +78,10 @@ export function TalkBox() {
   return (
     <section className="py-12 sm:py-16">
       <div className={container}>
-        <div className="megamendung megamendung-garis megamendung-pair relative flex flex-col items-center overflow-hidden rounded-3xl border bg-card/60 px-6 py-12 text-center [--mega-size:12rem] sm:[--mega-size:19rem]">
+        <div className="brand-gradient relative overflow-hidden rounded-[2.5rem] p-1.5">
+        <div className="flex flex-col items-center rounded-[2.1rem] bg-card px-6 py-14 text-center sm:py-20">
           <div className="relative flex flex-col items-center">
-            <h2 className={h2}>{t('home.ctaTitle')}</h2>
+            <h2 className="font-display text-4xl font-extrabold text-balance sm:text-6xl">{t('home.ctaTitle')}</h2>
             <p className="mt-3 max-w-xl text-muted-foreground">{t('contact.lead')}</p>
             <Button asChild size="lg" className="mt-6">
               <a href={`mailto:${profile.email}`}>
@@ -93,6 +94,7 @@ export function TalkBox() {
               <CopyButton value={profile.email} />
             </p>
           </div>
+        </div>
         </div>
       </div>
     </section>

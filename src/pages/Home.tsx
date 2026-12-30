@@ -1,145 +1,220 @@
-import { ArrowRight, Award, CalendarDays, ChartColumn, MessageCircle, Search } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Bookmark, Heart, Headset, Megaphone, MessageCircle, Palette, PenLine, Play, Send, Sparkle } from 'lucide-react';
 import { Link } from '@/components/TransitionLink';
-import { Seo } from '@/components/Seo';
 import { RotatingWord } from '@/components/RotatingWord';
-import { Chips, ProjectCard, Section, TalkBox } from '@/components/Parts';
-import { Badge } from '@/components/ui/badge';
+import { Seo } from '@/components/Seo';
+import { Chips, ProjectCard, TalkBox } from '@/components/Parts';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
 import { useI18n } from '@/i18n';
 import { profile } from '@/content/profile';
 import { projects } from '@/content/projects';
-import { container, eyebrow } from '@/lib/ui';
+import { container, h2 } from '@/lib/ui';
 import { cn } from '@/lib/utils';
 
-const icons = { search: Search, calendar: CalendarDays, message: MessageCircle, chart: ChartColumn };
-const rise = 'animate-in fade-in slide-in-from-bottom-3 duration-500 fill-mode-both motion-reduce:animate-none';
+const videos = projects.find((p) => p.slug === 'video-content')!.videos!;
+const designs = projects.find((p) => p.slug === 'graphic-design')!.images;
+const cases = projects.filter((p) => !['video-content', 'graphic-design'].includes(p.slug));
+const asset = (src: string) => `${import.meta.env.BASE_URL}${src}`;
+const icons = [Megaphone, Palette, PenLine, Headset];
+const strip = ['Social Media', 'Reels & TikTok', 'Canva Design', 'Copywriting', 'Instagram Ads', 'Community', 'Events', 'Admin'];
+const sticker = 'float absolute rounded-2xl border bg-card px-4 py-2 shadow-xl';
 
 export default function Home() {
-  const { t, l, path } = useI18n();
+  const { t, l, path, lang } = useI18n();
   const roles = l(profile.alsoRoles);
+  const compact = new Intl.NumberFormat(lang === 'id' ? 'id-ID' : 'en-US', { notation: 'compact' });
+
+  const head = (title: string, to?: string, label?: string) => (
+    <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
+      <h2 className={h2}>{title}</h2>
+      {to && (
+        <Button asChild variant="outline" className="rounded-full">
+          <Link to={path(to)}>
+            {label}
+            <ArrowRight />
+          </Link>
+        </Button>
+      )}
+    </div>
+  );
+
   return (
     <>
       <Seo description={l(profile.positioning)} />
-      <section className="relative overflow-hidden border-b bg-[radial-gradient(60rem_28rem_at_75%_-10%,var(--glow),transparent_70%)]">
-        <div className={cn(container, 'grid items-center gap-10 py-14 sm:py-20 xl:grid-cols-[minmax(0,1fr)_auto] xl:gap-16 xl:py-24')}>
-          <div className={cn(rise, 'relative mx-auto w-56 sm:w-64 xl:order-last xl:w-80')}>
-            <div aria-hidden="true" className="absolute inset-0 translate-x-3 translate-y-3 rounded-[2rem] border border-primary/40" />
-            <img src={`${import.meta.env.BASE_URL}${profile.photo}`} alt={profile.name} width={900} height={1125} className="relative aspect-[4/5] w-full rounded-[2rem] object-cover ring-1 ring-border" />
-          </div>
-          <div className="flex flex-col items-center text-center xl:items-start xl:text-left">
+
+      <section className="glows overflow-hidden">
+        <div className={cn(container, 'grid items-center gap-14 pt-12 pb-20 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:py-20')}>
+          <div className="stagger text-center lg:text-left">
             {profile.available && (
-              <Badge variant="outline" className={cn(rise, 'gap-2 px-3 py-1 text-sm font-normal whitespace-normal text-muted-foreground')}>
+              <p className="inline-flex items-center gap-2 rounded-full border bg-card px-4 py-1.5 text-sm">
                 <span className="size-2 shrink-0 rounded-full bg-success" aria-hidden="true" />
                 {l(profile.availability)}
-              </Badge>
+              </p>
             )}
-            <h1 className="mt-6 text-4xl font-extrabold text-balance sm:text-5xl lg:text-6xl">{profile.name}</h1>
-            <p className="text-gradient mt-4 text-xl font-semibold sm:text-2xl">{l(profile.headline)}</p>
-            <p className="mt-3 h-5 font-mono text-sm text-muted-foreground">
+            <p className="mt-6 text-lg font-medium">
+              {t('hero.hi')} {profile.name}
+            </p>
+            <h1 className="mt-2 text-5xl leading-[1.02] font-extrabold text-balance sm:text-6xl xl:text-7xl">
+              {t('hero.a')} <span className="text-gradient">{t('hero.b')}</span> {t('hero.c')}
+            </h1>
+            <p className="mt-5 font-mono text-sm text-muted-foreground">
               <span className="sr-only">{roles.join(', ')}</span>
               <span aria-hidden="true">
-                <span className="text-primary">&gt; </span>
+                <span className="text-primary"># </span>
                 <RotatingWord words={roles} />
               </span>
             </p>
-            <p className="mt-4 max-w-2xl text-lg text-muted-foreground">{l(profile.positioning)}</p>
-            <div className="mt-8 flex flex-wrap justify-center gap-3 xl:justify-start">
-              <Button asChild size="lg">
+            <p className="mx-auto mt-4 max-w-xl text-lg text-muted-foreground lg:mx-0">{l(profile.positioning)}</p>
+            <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
+              <Button asChild size="lg" className="rounded-full">
                 <Link to={path('/work')}>
                   {t('cta.viewWork')}
                   <ArrowRight />
                 </Link>
               </Button>
-              <Button asChild size="lg" variant="outline">
+              <Button asChild size="lg" variant="outline" className="rounded-full">
                 <Link to={path('/contact')}>{t('cta.contact')}</Link>
               </Button>
-              <Button asChild size="lg" variant="ghost">
+              <Button asChild size="lg" variant="ghost" className="rounded-full">
                 <Link to={path('/resume')}>{t('cta.resume')}</Link>
               </Button>
             </div>
-            <p className="mt-6 text-sm text-muted-foreground">
-              {profile.years} {t('home.years')} · {l(profile.location)}
+          </div>
+
+          {/* the portrait framed as a social post */}
+          <div className="relative mx-auto w-full max-w-80">
+            <div aria-hidden="true" className="brand-gradient absolute inset-0 rotate-6 rounded-[2.5rem]" />
+            <figure className="relative -rotate-2 rounded-[2rem] border bg-card p-3 shadow-2xl">
+              <figcaption className="flex items-center gap-2 px-1 pb-3 text-sm">
+                <span className="brand-gradient rounded-full p-0.5">
+                  <img src={asset(profile.photo)} alt="" className="size-8 rounded-full border-2 border-card object-cover object-top" />
+                </span>
+                <span>
+                  <strong className="block leading-tight">febyylnt</strong>
+                  <span className="text-xs text-muted-foreground">{l(profile.location)}</span>
+                </span>
+              </figcaption>
+              <img src={asset(profile.photo)} alt={profile.name} width={900} height={1125} className="aspect-[4/5] w-full rounded-2xl object-cover" />
+              <div aria-hidden="true" className="flex items-center gap-4 px-1 pt-3">
+                <Heart className="size-6 fill-primary text-primary" />
+                <MessageCircle className="size-6" />
+                <Send className="size-6" />
+                <Bookmark className="ml-auto size-6" />
+              </div>
+            </figure>
+            <p className={cn(sticker, 'top-24 -left-3 sm:-left-14')}>
+              <strong className="block font-display text-2xl">{compact.format(videos[0].stats.plays)}</strong>
+              <span className="text-xs text-muted-foreground">{t('hero.plays')}</span>
+            </p>
+            <p className={cn(sticker, '-right-2 bottom-36 sm:-right-10')} style={{ animationDelay: '1.6s' }}>
+              <strong className="text-gradient block font-display text-2xl">+89%</strong>
+              <span className="text-xs text-muted-foreground">{t('hero.followers')}</span>
+            </p>
+            <p className={cn(sticker, '-bottom-14 left-6 sm:-left-6')} style={{ animationDelay: '3.1s' }}>
+              <strong className="block font-display text-2xl">+85%</strong>
+              <span className="text-xs text-muted-foreground">{t('hero.visits')}</span>
             </p>
           </div>
         </div>
       </section>
 
-      <section aria-label={t('home.stats')} className="border-b py-6">
-        <dl className={cn(container, 'grid grid-cols-2 gap-4 lg:grid-cols-4')}>
-          {profile.stats.map((s) => (
-            <div key={s.label.en} className="flex flex-col-reverse text-center">
-              <dt className="text-sm text-muted-foreground">{l(s.label)}</dt>
-              <dd className="text-gradient text-3xl font-extrabold">{s.value}</dd>
-            </div>
+      <div aria-hidden="true" className="overflow-hidden py-6">
+        <div className="-rotate-1 overflow-hidden bg-foreground py-4 text-background">
+        <div className="marquee flex w-max">
+          {[...strip, ...strip].map((s, i) => (
+            <span key={i} className="flex items-center gap-6 pr-6 font-display text-xl font-bold whitespace-nowrap uppercase">
+              {s}
+              <Sparkle className="size-4 fill-current" />
+            </span>
           ))}
-        </dl>
+        </div>
+      </div>
+      </div>
+
+      <section className="py-12 sm:py-20">
+        <div className={container}>
+          {head(t('home.services'))}
+          <div className="reveal-items grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {profile.skills.map((g, i) => {
+              const Icon = icons[i];
+              return (
+                <div key={g.group.en} className="rounded-3xl border bg-card p-6">
+                  <span className="brand-gradient mb-5 grid size-12 place-items-center rounded-2xl text-white">
+                    <Icon aria-hidden="true" />
+                  </span>
+                  <h3 className="mb-4 text-xl font-bold">{l(g.group)}</h3>
+                  <Chips items={g.items} />
+                </div>
+              );
+            })}
+          </div>
+        </div>
       </section>
 
-      <section aria-labelledby="cert-h" className="border-b py-6">
+      <section className="py-12 sm:py-16">
         <div className={container}>
-          <h2 id="cert-h" className={cn(eyebrow, 'mb-3')}>{t('home.certs')}</h2>
-          <ul className="grid gap-3 md:grid-cols-2">
-            {profile.certifications.map((c) => (
-              <li key={c.name} className="flex items-center gap-3 rounded-xl border bg-card p-4">
-                <Award className="size-8 shrink-0 text-primary" aria-hidden="true" />
-                <div>
-                  <p className="font-semibold">{c.name}</p>
-                  <p className="text-sm text-muted-foreground">{c.issuer} · {c.year}</p>
-                </div>
+          {head(t('home.reels'), '/work/video-content', t('home.reelsAll'))}
+          <ul tabIndex={0} aria-label={t('home.reels')} className="flex snap-x gap-4 overflow-x-auto pb-4">
+            {videos.map((v) => (
+              <li key={v.url} className="w-52 shrink-0 snap-start sm:w-60">
+                <a href={v.url} target="_blank" rel="noopener noreferrer" className="group relative block aspect-[9/16] overflow-hidden rounded-3xl bg-black">
+                  <img src={asset(v.image)} alt={v.title} loading="lazy" className="size-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/95 via-black/70 to-transparent p-4 pt-12 text-white">
+                    <span className="flex items-center gap-1.5 font-display text-2xl font-extrabold">
+                      <Play className="size-5 fill-current" aria-hidden="true" />
+                      {compact.format(v.stats.plays)}
+                    </span>
+                    <span className="block text-sm">{v.title}</span>
+                    <span className="block text-xs text-white/75">{v.platform}</span>
+                  </span>
+                </a>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      <Section
-        title={t('home.featured')}
-        action={
-          <Button asChild variant="ghost" size="sm">
-            <Link to={path('/work')}>
-              {t('cta.allWork')}
-              <ArrowRight />
-            </Link>
-          </Button>
-        }
-      >
-        <div className="grid gap-5 md:grid-cols-2">
-          {projects.filter((p) => p.featured).map((p) => (
-            <ProjectCard key={p.slug} p={p} />
-          ))}
+      <section className="py-12 sm:py-16">
+        <div className={container}>
+          {head(t('home.designs'), '/work/graphic-design', t('home.designsAll'))}
+          <div className="columns-2 gap-3 md:columns-3 lg:columns-4">
+            {designs.map((src, i) => (
+              <Link key={src} to={path('/work/graphic-design')} className="mb-3 block overflow-hidden rounded-2xl border">
+                <img src={asset(src)} alt={`Design ${i + 1}`} loading="lazy" className="w-full transition-transform duration-500 hover:scale-105" />
+              </Link>
+            ))}
+          </div>
         </div>
-      </Section>
+      </section>
 
-      <Section title={t('home.how')}>
-        <ol className="reveal-items grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {profile.howIWork.map((h) => {
-            const Icon = icons[h.icon];
-            return (
-              <li key={h.icon}>
-                <Card className="h-full">
-                  <CardContent>
-                    <Icon className="mb-3 size-6 text-primary" aria-hidden="true" />
-                    <h3 className="font-semibold">{l(h.title)}</h3>
-                    <p className="mt-1 text-sm text-muted-foreground">{l(h.body)}</p>
-                  </CardContent>
-                </Card>
-              </li>
-            );
-          })}
-        </ol>
-      </Section>
+      <section className="py-12 sm:py-16">
+        <div className={container}>
+          {head(t('home.cases'), '/work', t('cta.allWork'))}
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {cases.map((p) => (
+              <ProjectCard key={p.slug} p={p} />
+            ))}
+          </div>
+        </div>
+      </section>
 
-      <Section title={t('home.skills')}>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {profile.skills.map((g) => (
-            <div key={g.group.en}>
-              <h3 className={cn(eyebrow, 'mb-2')}>{l(g.group)}</h3>
-              <Chips items={g.items} />
+      <section className="border-y bg-muted py-10">
+        <dl className={cn(container, 'grid grid-cols-2 gap-6 lg:grid-cols-4')}>
+          {profile.stats.map((s) => (
+            <div key={s.label.en} className="flex flex-col-reverse text-center">
+              <dt className="text-sm text-muted-foreground">{l(s.label)}</dt>
+              <dd className="text-gradient font-display text-5xl font-extrabold">{s.value}</dd>
             </div>
           ))}
-        </div>
-      </Section>
+        </dl>
+        <ul className={cn(container, 'mt-8 flex flex-wrap justify-center gap-2')}>
+          {profile.certifications.map((c) => (
+            <li key={c.name} className="flex items-center gap-1.5 rounded-full border bg-card px-4 py-1.5 text-sm">
+              <ArrowUpRight className="size-3.5 text-primary" aria-hidden="true" />
+              {c.name} · {c.issuer}
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <TalkBox />
     </>

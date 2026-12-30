@@ -176,8 +176,8 @@ export const projects: Project[] = [
     images: [],
     featured: false,
     links: [
-      { title: 'Dedikasi untuk Guru, Pilih Jurusan Mengadakan Webinar Khusus Tenaga Pendidik', image: 'projects/writing/screenshots/writing-1.webp', url: 'https://www.kompasiana.com/febyputri7901/619cabdfc26b770fc44db732/dedikasi-untuk-guru-pilih-jurusan-mengadakan-webinar-khusus-tenaga-pendidik' },
-      { title: 'Bantu Siswa Mengenal Diri dan Jurusan Kuliah, Pilih Jurusan Mengadakan Webinar Zona Kendi', image: 'projects/writing/screenshots/writing-2.webp', url: 'https://www.kompasiana.com/febyputri7901/61a4d15b8ab1f106d9115f53/bantu-siswa-mengenal-diri-dan-jurusan-kuliah-pilih-jurusan-mengadakan-webinar-zona-kendi' },
+      { title: 'Dedikasi untuk Guru, Pilih Jurusan Mengadakan Webinar Khusus Tenaga Pendidik', url: 'https://www.kompasiana.com/febyputri7901/619cabdfc26b770fc44db732/dedikasi-untuk-guru-pilih-jurusan-mengadakan-webinar-khusus-tenaga-pendidik' },
+      { title: 'Bantu Siswa Mengenal Diri dan Jurusan Kuliah, Pilih Jurusan Mengadakan Webinar Zona Kendi', url: 'https://www.kompasiana.com/febyputri7901/61a4d15b8ab1f106d9115f53/bantu-siswa-mengenal-diri-dan-jurusan-kuliah-pilih-jurusan-mengadakan-webinar-zona-kendi' },
       { title: 'Grab and Go: Konsep Bisnis Coffee yang Laris di Kota-kota' },
       { title: 'Importir FMCG TTS Mitra Abadi Turut Meramaikan Kembali Food Hospitality Indonesia 2024' },
       { title: 'TTS Mitra Abadi Berpartisipasi dalam SIAL Interfood 2023' },

@@ -1,36 +1,16 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
-/* Fallback faces sized like the web fonts, so the swap does not move the layout (CLS). */
-@font-face {
-  font-family: 'Inter Fallback';
-  src: local('Arial');
-  size-adjust: 107.64%;
-  ascent-override: 90.49%;
-  descent-override: 22.56%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: 'JetBrains Fallback';
-  src: local('Courier New');
-  size-adjust: 100%;
-  ascent-override: 102%;
-  descent-override: 30%;
-  line-gap-override: 0%;
-}
-
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: 'Inter Variable', 'Inter Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono Variable', 'JetBrains Fallback', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Inter Variable', ui-sans-serif, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, Consolas, monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
@@ -39,76 +19,55 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-success: var(--success);
-  --color-accent-2: var(--accent-2);
   --color-warning: var(--warning);
-
+  --color-accent-2: var(--accent-2);
+  --color-sun: var(--sun);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-
-  --animate-pulse-soft: pulse-soft 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  @keyframes pulse-soft {
-    50% {
-      opacity: 0.4;
-    }
-  }
 }
 
-/* Light theme: blue derived from the resume accent #26428b */
+/* Light (default): cream paper, coral and violet. Dark: deep plum ink. */
 :root {
-  --radius: 0.75rem;
-  --background: oklch(0.975 0.008 265);
-  --foreground: oklch(0.141 0.005 285.823);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.141 0.005 285.823);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.141 0.005 285.823);
-  --primary: oklch(0.4 0.14 265);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.967 0.001 286.375);
-  --secondary-foreground: oklch(0.21 0.006 285.885);
-  --muted: oklch(0.967 0.001 286.375);
-  --muted-foreground: oklch(0.45 0.015 286);
-  --accent: oklch(0.94 0.02 265);
-  --accent-foreground: oklch(0.3 0.1 265);
-  --destructive: oklch(0.55 0.22 27);
-  --border: oklch(0.91 0.004 286.32);
-  --input: oklch(0.91 0.004 286.32);
-  --ring: oklch(0.55 0.14 265);
-  --success: oklch(0.45 0.12 155);
+  --radius: 0.875rem;
+  --background: oklch(0.977 0.012 80);
+  --foreground: oklch(0.21 0.04 320);
+  --card: oklch(0.997 0.004 80);
+  --card-foreground: var(--foreground);
+  --primary: oklch(0.54 0.2 18);
+  --primary-foreground: oklch(0.99 0.005 80);
+  --accent-2: oklch(0.47 0.21 300);
+  --sun: oklch(0.86 0.15 85);
+  --secondary: oklch(0.94 0.022 60);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.945 0.016 75);
+  --muted-foreground: oklch(0.45 0.035 320);
+  --accent: oklch(0.93 0.04 30);
+  --accent-foreground: var(--foreground);
+  --border: oklch(0.88 0.022 60);
+  --input: var(--border);
+  --ring: oklch(0.6 0.19 18);
+  --success: oklch(0.5 0.13 155);
   --warning: oklch(0.5 0.12 70);
-  --accent-2: oklch(0.5 0.12 215);
-  --glow: oklch(0.65 0.14 265 / 22%);
 }
-
-/* Dark theme is the default (the html element gets the "dark" class before first paint) */
 .dark {
-  --background: oklch(0.15 0.022 265);
-  --foreground: oklch(0.985 0.003 265);
-  --card: oklch(0.2 0.026 265);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.22 0.028 265);
-  --popover-foreground: oklch(0.985 0.003 265);
-  --primary: oklch(0.76 0.14 258);
-  --primary-foreground: oklch(0.15 0.03 262);
-  --secondary: oklch(0.28 0.03 265);
-  --secondary-foreground: oklch(0.985 0.003 265);
-  --muted: oklch(0.28 0.03 265);
-  --muted-foreground: oklch(0.74 0.025 265);
-  --accent: oklch(0.3 0.05 262);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(0.75 0.06 265 / 16%);
-  --input: oklch(0.75 0.06 265 / 22%);
-  --ring: oklch(0.68 0.14 258);
-  --accent-2: oklch(0.82 0.12 200);
-  --glow: oklch(0.6 0.2 265 / 28%);
+  --background: oklch(0.17 0.035 320);
+  --foreground: oklch(0.96 0.012 80);
+  --card: oklch(0.22 0.042 320);
+  --primary: oklch(0.74 0.16 20);
+  --primary-foreground: oklch(0.18 0.04 320);
+  --accent-2: oklch(0.76 0.14 305);
+  --secondary: oklch(0.29 0.05 320);
+  --muted: oklch(0.27 0.045 320);
+  --muted-foreground: oklch(0.77 0.03 340);
+  --accent: oklch(0.31 0.07 340);
+  --border: oklch(0.8 0.05 340 / 18%);
+  --ring: var(--primary);
   --success: oklch(0.8 0.15 155);
   --warning: oklch(0.82 0.14 80);
 }
@@ -118,384 +77,95 @@
     @apply border-border outline-ring/50;
   }
   html {
-    -webkit-text-size-adjust: 100%;
     color-scheme: light;
   }
   html.dark {
     color-scheme: dark;
   }
-  body {
-    @apply bg-background text-foreground font-sans antialiased;
-    position: relative;
-  }
-  /* Blueprint grid behind every page: a faint engineering-paper grid that fades out down the page. Decoration only. */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background-image:
-      linear-gradient(to right, color-mix(in oklab, var(--foreground) 6%, transparent) 1px, transparent 1px),
-      linear-gradient(to bottom, color-mix(in oklab, var(--foreground) 6%, transparent) 1px, transparent 1px);
-    background-size: 56px 56px;
-    mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 20%, transparent 78%);
-  }
-  @media print {
-    body::before {
-      display: none;
-    }
-  }
-  /* one line weight for every icon (lucide draws at 2 by default) */
-  svg.lucide {
-    stroke-width: 1.75;
-  }
   html:focus-within {
     scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
   }
   h1,
   h2,
   h3 {
-    @apply tracking-tight;
+    @apply font-display tracking-tight;
+  }
+  svg.lucide {
+    stroke-width: 1.75;
   }
 }
 
-/* Scroll reveal as a scroll-driven animation: no JavaScript, so nothing is hidden before the page is interactive.
-   Elements already in view are simply shown. Unsupported browsers and reduced-motion visitors see plain content. */
-@keyframes reveal-in {
-  from {
-    opacity: 0;
-    transform: translateY(0.75rem);
-  }
+.text-gradient {
+  color: var(--primary);
+  background-image: linear-gradient(95deg, var(--primary), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.brand-gradient {
+  background-image: linear-gradient(120deg, var(--sun), var(--primary) 45%, var(--accent-2));
+}
+/* soft colour glows behind a hero or page header */
+.glows {
+  background-image:
+    radial-gradient(34rem 24rem at 88% 8%, color-mix(in oklab, var(--primary) 22%, transparent), transparent 70%),
+    radial-gradient(30rem 22rem at 4% 100%, color-mix(in oklab, var(--accent-2) 16%, transparent), transparent 70%),
+    radial-gradient(22rem 16rem at 60% 100%, color-mix(in oklab, var(--sun) 24%, transparent), transparent 70%);
+}
+
+/* running strip of services */
+@keyframes marquee {
   to {
-    opacity: 1;
-    transform: none;
+    transform: translateX(-50%);
   }
 }
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .reveal {
-      animation: reveal-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 35%;
-    }
-  }
+.marquee {
+  animation: marquee 30s linear infinite;
 }
 
-/* Same fade-and-rise for every direct child of a list or text block (.reveal-items): each child has its own scroll
-   position, so a grid of cards fills in one after another as it comes into view. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .reveal-items > * {
-      animation: reveal-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 35%;
-    }
+@keyframes float {
+  50% {
+    translate: 0 -0.5rem;
   }
+}
+.float {
+  animation: float 5s ease-in-out infinite;
 }
 
-/* Two-column lists (.reveal-sides): the left card slides in from the left and the right card from the right, as they come into
-   view. Only where the grid really has two columns; on a phone the cards keep the plain rise. Same scroll-driven rules as .reveal. */
-@keyframes reveal-from-left {
-  from {
-    opacity: 0;
-    transform: translateX(-1.5rem);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes reveal-from-right {
-  from {
-    opacity: 0;
-    transform: translateX(1.5rem);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) and (min-width: 640px) {
-    .reveal-sides > :nth-child(odd) {
-      animation-name: reveal-from-left;
-    }
-    .reveal-sides > :nth-child(even) {
-      animation-name: reveal-from-right;
-    }
-  }
-}
-
-/* Megamendung ("rain cloud", the batik of Cirebon): one large cloud of nested bands, cut off by the bottom-right corner of the card and
-   drawn in the theme blue, so it follows the light and dark theme. Put .megamendung on a positioned card with overflow hidden and make
-   its content positioned too (relative), so the content sits above the cloud. .megamendung-pair adds a mirrored cloud in the
-   bottom-left corner for a wide box; --mega-size sets the size of the cloud. The cloud is only a mask over --primary, so it never
-   changes the text colour, and it is kept faint enough not to lower the contrast of the text on top. */
-.megamendung {
-  --mega: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20108%2056%22%3E%3Cdefs%3E%3Cpath%20id%3D%22c%22%20d%3D%22M10%2054%20C-2%2054%20-2%2038%2012%2038%20C11%2024%2029%2019%2036%2028%20C40%2012%2062%2010%2068%2025%20C79%2018%2096%2025%2094%2040%20C108%2040%20112%2054%2098%2054%20Z%22%2F%3E%3C%2Fdefs%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%3E%3Cuse%20href%3D%22%23c%22%20transform%3D%22translate(54%2054)%20scale(1)%20translate(-54%20-54)%22%20stroke-opacity%3D%221%22%2F%3E%3Cuse%20href%3D%22%23c%22%20transform%3D%22translate(54%2054)%20scale(0.82)%20translate(-54%20-54)%22%20stroke-opacity%3D%220.8%22%2F%3E%3Cuse%20href%3D%22%23c%22%20transform%3D%22translate(54%2054)%20scale(0.64)%20translate(-54%20-54)%22%20stroke-opacity%3D%220.6%22%2F%3E%3Cuse%20href%3D%22%23c%22%20transform%3D%22translate(54%2054)%20scale(0.46)%20translate(-54%20-54)%22%20stroke-opacity%3D%220.42%22%2F%3E%3Cuse%20href%3D%22%23c%22%20transform%3D%22translate(54%2054)%20scale(0.28)%20translate(-54%20-54)%22%20stroke-opacity%3D%220.26%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
-}
-.megamendung::before,
-.megamendung-pair::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-color: var(--primary);
-  opacity: 0.18;
-  -webkit-mask: var(--mega) right -1.75rem bottom -1.25rem / var(--mega-size, 9rem) auto no-repeat;
-  mask: var(--mega) right -1.75rem bottom -1.25rem / var(--mega-size, 9rem) auto no-repeat;
-  transition: opacity 0.3s;
-}
-.megamendung-pair::after {
-  transform: scaleX(-1);
-}
-.megamendung:hover::before,
-.megamendung-pair:hover::after {
-  opacity: 0.3;
-}
-@media print {
-  .megamendung::before,
-  .megamendung-pair::after {
-    display: none;
-  }
-}
-
-/* The "Let's talk" box uses a cluster of line-art clouds instead of the single cloud: a pointed lens with an inner contour and curls, arranged like
-   cloth. Same mechanism as .megamendung (a mask over --primary, mirrored into the other corner by .megamendung-pair); thin lines, so a little stronger. */
-.megamendung-garis {
-  --mega: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20420%20240%22%3E%3Cdefs%3E%3Cg%20id%3D%22u%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M6%2058%20C34%2056%2052%2030%2096%2026%20C122%2024%20136%2016%20162%2020%20C186%2024%20204%2038%20218%2050%20C202%2060%20186%2062%20170%2062%20C160%2078%20132%2086%20118%2072%20C108%2088%2078%2092%2066%2076%20C52%2084%2026%2078%206%2058%20Z%22%2F%3E%3Cpath%20d%3D%22M6%2058%20C34%2056%2052%2030%2096%2026%20C122%2024%20136%2016%20162%2020%20C186%2024%20204%2038%20218%2050%20C202%2060%20186%2062%20170%2062%20C160%2078%20132%2086%20118%2072%20C108%2088%2078%2092%2066%2076%20C52%2084%2026%2078%206%2058%20Z%22%20transform%3D%22translate(112%2056)%20scale(.9)%20translate(-112%20-56)%22%2F%3E%3Cpath%20d%3D%22M64%2056A1%201%200%200%200%2065%2057A3%203%200%200%200%2068%2054A5%205%200%200%200%2063%2049A7%207%200%200%200%2056%2056A9%209%200%200%200%2065%2065A11%2011%200%200%200%2076%2054A13%2013%200%200%200%2063%2041A15%2015%200%200%200%2048%2056C48%2063%2045%2065.8%2045%2070%22%2F%3E%3Cpath%20d%3D%22M108%2046A1%201%200%200%201%20109%2045A3%203%200%200%201%20112%2048A5%205%200%200%201%20107%2053A7%207%200%200%201%20100%2046A9%209%200%200%201%20109%2037A11%2011%200%200%201%20120%2048A13%2013%200%200%201%20107%2061A15%2015%200%200%201%2092%2046C92%2039%2089%2036.2%2089%2032%22%2F%3E%3Cpath%20d%3D%22M150%2050A0.8%200.8%200%200%200%20150.8%2050.8A2.3%202.3%200%200%200%20153.1%2048.5A3.8%203.8%200%200%200%20149.3%2044.7A5.3%205.3%200%200%200%20144%2050A6.8%206.8%200%200%200%20150.8%2056.8C155.8%2056.8%20157.8%2058.8%20160.8%2058.8%22%2F%3E%3C%2Fg%3E%3C%2Fdefs%3E%3Cg%20transform%3D%22translate(128%206)%20scale(1.25%201.25)%22%20stroke-width%3D%223.20%22%3E%3Cuse%20href%3D%22%23u%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(418%20128)%20scale(-0.9%200.9)%22%20stroke-width%3D%224.44%22%3E%3Cuse%20href%3D%22%23u%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(40%20150)%20scale(0.7%200.7)%22%20stroke-width%3D%225.71%22%3E%3Cuse%20href%3D%22%23u%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(300%20176)%20scale(0.75%200.75)%22%20stroke-width%3D%225.33%22%3E%3Cuse%20href%3D%22%23u%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
-}
-.megamendung-garis::before,
-.megamendung-garis.megamendung-pair::after {
-  opacity: 0.36;
-  -webkit-mask-position: right -1rem bottom -0.75rem;
-  mask-position: right -1rem bottom -0.75rem;
-}
-.megamendung-garis:hover::before,
-.megamendung-garis.megamendung-pair:hover::after {
-  opacity: 0.5;
-}
-
-/* Page intro (.stagger): the children of a page header rise in one after another when the page opens, with a clear
-   gap between them so the title, then the lead, then the details read in order. Time based, so it also plays on a
-   page that is already fully in view. Reduced motion and print show it still. */
-@keyframes stagger-in {
+@keyframes rise-in {
   from {
     opacity: 0;
     transform: translateY(0.9rem);
   }
-  to {
-    opacity: 1;
-    transform: none;
-  }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .stagger > * {
-    animation: stagger-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  }
-  .stagger > :nth-child(2) {
-    animation-delay: 0.08s;
-  }
-  .stagger > :nth-child(3) {
-    animation-delay: 0.16s;
-  }
-  .stagger > :nth-child(4) {
-    animation-delay: 0.24s;
-  }
-  .stagger > :nth-child(5) {
-    animation-delay: 0.32s;
-  }
-  .stagger > :nth-child(n + 6) {
-    animation-delay: 0.4s;
-  }
+.stagger > * {
+  animation: rise-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.stagger > :nth-child(2) {
+  animation-delay: 0.08s;
+}
+.stagger > :nth-child(3) {
+  animation-delay: 0.16s;
+}
+.stagger > :nth-child(4) {
+  animation-delay: 0.24s;
+}
+.stagger > :nth-child(n + 5) {
+  animation-delay: 0.32s;
 }
 
-/* A short accent bar under every section heading that draws itself once the heading is on screen. */
-@keyframes bar-draw {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-.h-bar::after {
-  content: '';
-  display: block;
-  width: 2.5rem;
-  height: 3px;
-  margin-top: 0.5rem;
-  border-radius: 2px;
-  background: var(--primary);
-  transform-origin: left;
-}
 @supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .h-bar::after {
-      animation: bar-draw linear both;
-      animation-timeline: view();
-      animation-range: entry 20% entry 80%;
-    }
+  .reveal,
+  .reveal-items > * {
+    animation: rise-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
   }
 }
 
-/* Experience timeline: a line that grows as the page scrolls past it, and a dot that lights up as its role enters the
-   screen. Scroll-driven like .reveal, so no JavaScript; without support (or with reduced motion) the plain line and
-   outlined dots stay as they are. */
-@keyframes timeline-grow {
-  from {
-    transform: scaleY(0);
-  }
-  to {
-    transform: scaleY(1);
-  }
-}
-@keyframes timeline-dot-on {
-  from {
-    background-color: var(--background);
-    box-shadow: 0 0 0 0 transparent;
-  }
-  to {
-    background-color: var(--primary);
-    box-shadow: 0 0 0 4px color-mix(in oklab, var(--primary) 25%, transparent);
-  }
-}
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .timeline-progress::after {
-      content: '';
-      position: absolute;
-      top: 0.5rem;
-      bottom: 0.5rem;
-      left: 7px;
-      width: 2px;
-      background: var(--primary);
-      transform-origin: top;
-      animation: timeline-grow linear both;
-      animation-timeline: view();
-      animation-range: cover 20% cover 80%;
-    }
-    .timeline-dot {
-      animation: timeline-dot-on linear both;
-      animation-timeline: view();
-      animation-range: entry 30% entry 100%;
-    }
-  }
-}
-
-/* Architecture diagrams: boxes fade in, then each connection is drawn in turn (the line first, then its arrow head and
-   label) while the figure travels from the bottom edge to the middle of the screen. The figure defines the timeline; --s and --e (set per connection in
-   Parts.tsx) place each connection inside it. Unsupported browsers, reduced motion and print show the finished diagram. */
-@keyframes diagram-draw {
-  from {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-  }
-  to {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 0;
-  }
-}
-@keyframes diagram-fade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .diagram-figure {
-      view-timeline: --diagram block;
-    }
-    .diagram-node {
-      animation: diagram-fade linear both;
-      animation-timeline: --diagram;
-      animation-range: entry 0% entry 30%;
-    }
-    .diagram-edge line {
-      animation: diagram-draw linear both;
-      animation-timeline: --diagram;
-      animation-range: cover var(--s) cover var(--e);
-    }
-    .diagram-edge .diagram-tip,
-    .diagram-edge text {
-      animation: diagram-fade linear both;
-      animation-timeline: --diagram;
-      animation-range: cover calc(var(--e) - 5%) cover var(--e);
-    }
-  }
-}
-
-/* Cards that lift a little on hover and keyboard focus (project and certification cards), and a one-time glint across a
-   certification badge, clipped to the badge shape with a mask. Pointer devices only, so touch screens never get a stuck
-   hover; reduced motion and print keep the cards still. */
-@keyframes badge-glint {
-  from {
-    opacity: 1;
-    background-position: 160% 0;
-  }
-  to {
-    opacity: 1;
-    background-position: -60% 0;
-  }
-}
-.lift {
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease,
-    border-color 0.25s ease;
-}
-.cert-badge {
-  position: relative;
-}
-.cert-badge::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  pointer-events: none;
-  background: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / 0.6) 50%, transparent 62%) no-repeat;
-  background-size: 250% 100%;
-  background-position: 160% 0;
-  -webkit-mask: var(--badge) center / contain no-repeat;
-  mask: var(--badge) center / contain no-repeat;
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .lift:hover,
-  .lift:focus-within {
-    transform: translateY(-3px);
-    border-color: color-mix(in oklab, var(--primary) 60%, var(--border));
-    box-shadow: 0 12px 28px -14px color-mix(in oklab, var(--primary) 55%, transparent);
-  }
-  .lift:hover .cert-badge::after,
-  .lift:focus-within .cert-badge::after {
-    animation: badge-glint 0.9s ease-out 1;
-  }
-}
-
-/* Page transitions (View Transitions API, started from TransitionLink.tsx): a short cross-fade of the page while the
-   header stays where it is. Browsers without the API simply change page as before. */
-.site-header {
-  view-transition-name: site-header;
-}
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 0.2s;
-  animation-timing-function: ease-out;
-}
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
-  }
-}
-
-/* Caret after the rotating role word under the hero headline (RotatingWord.tsx). Hidden when motion is reduced, because
-   nothing is typed then. */
 @keyframes typed-caret-blink {
   50% {
     opacity: 0;
@@ -506,13 +176,32 @@
   width: 2px;
   height: 1.1em;
   margin-left: 2px;
+  vertical-align: text-bottom;
   background: currentColor;
   animation: typed-caret-blink 1s steps(1) infinite;
 }
-@media (prefers-reduced-motion: reduce), print {
-  .typed-caret {
-    display: none;
-  }
+
+[data-slot='card'] {
+  transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+}
+a:hover > [data-slot='card'] {
+  border-color: color-mix(in oklab, var(--primary) 55%, transparent);
+  box-shadow: 0 18px 40px -20px color-mix(in oklab, var(--primary) 55%, transparent);
+  transform: translateY(-4px);
+}
+
+.link-underline {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0% 1.5px no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 0.3s;
+}
+.link-underline:hover,
+.link-underline:focus-visible {
+  background-size: 100% 1.5px;
+}
+
+.site-header {
+  view-transition-name: site-header;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -525,125 +214,27 @@
     animation: none !important;
     transition-duration: 0.01ms !important;
   }
+  .typed-caret {
+    display: none;
+  }
 }
 
-/* Printing (and "Save as PDF"): light, ink-friendly, without navigation, and without clipped animations. */
 @media print {
   :root,
   .dark {
     --background: #fff;
     --foreground: #111;
     --card: #fff;
-    --card-foreground: #111;
-    --muted: #f2f2f2;
     --muted-foreground: #444;
-    --secondary: #f2f2f2;
-    --secondary-foreground: #111;
-    --accent: #eee;
-    --border: #cfcfcf;
-    --primary: #26428b;
-    --success: #14532d;
-    --warning: #7c4a03;
-  }
-  html,
-  body {
-    background: #fff !important;
-    color: #111 !important;
+    --primary: #a4243b;
   }
   header,
   footer,
   nav {
     display: none !important;
   }
-  .reveal,
-  .reveal-items > *,
-  .stagger > * {
-    opacity: 1 !important;
-    transform: none !important;
-  }
   * {
     animation: none !important;
     box-shadow: none !important;
-  }
-  article,
-  section,
-  li,
-  figure {
-    break-inside: avoid;
-  }
-}
-
-/* Brand gradient for the one big phrase on a page (blue to cyan). Falls back to the plain accent where background-clip
-   is not supported, and to plain text colour in print. */
-.text-gradient {
-  color: var(--primary);
-}
-@supports ((background-clip: text) or (-webkit-background-clip: text)) {
-  .text-gradient {
-    background-image: linear-gradient(100deg, var(--primary), var(--accent-2));
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-}
-@media print {
-  .text-gradient {
-    background: none;
-    -webkit-text-fill-color: currentColor;
-    color: inherit;
-  }
-}
-
-/* Cards: a soft top highlight and a glow on hover, so a grid of cards has depth instead of flat grey boxes. */
-[data-slot='card'] {
-  background-image: linear-gradient(to bottom, color-mix(in oklab, var(--primary) 7%, transparent), transparent 55%);
-  transition: border-color 0.25s, box-shadow 0.25s;
-}
-a:hover > [data-slot='card'],
-a:hover [data-slot='card'],
-[data-slot='card']:hover {
-  border-color: color-mix(in oklab, var(--primary) 55%, transparent);
-  box-shadow: 0 0 0 1px color-mix(in oklab, var(--primary) 20%, transparent), 0 12px 32px -12px var(--glow);
-}
-@media print {
-  [data-slot='card'] {
-    background-image: none;
-    box-shadow: none;
-  }
-}
-
-/* A card that is a link rises a little on hover (not with reduced motion, not in print). */
-@media (prefers-reduced-motion: no-preference) {
-  a > [data-slot='card'],
-  a [data-slot='card'] {
-    transition:
-      border-color 0.25s,
-      box-shadow 0.25s,
-      transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
-  }
-  a:hover > [data-slot='card'],
-  a:hover [data-slot='card'] {
-    transform: translateY(-3px);
-  }
-}
-
-/* Text links with an underline that draws itself from the left on hover and keyboard focus. */
-.link-underline {
-  background-image: linear-gradient(currentColor, currentColor);
-  background-repeat: no-repeat;
-  background-position: 0 100%;
-  background-size: 0% 1.5px;
-  padding-bottom: 2px;
-  transition:
-    background-size 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
-    color 0.2s;
-}
-.link-underline:hover,
-.link-underline:focus-visible {
-  background-size: 100% 1.5px;
-}
-@media (prefers-reduced-motion: reduce) {
-  .link-underline {
-    transition: color 0.2s;
   }
 }
